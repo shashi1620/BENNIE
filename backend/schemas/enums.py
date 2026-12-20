@@ -1,0 +1,62 @@
+from enum import Enum
+
+class TaskStatus(str, Enum):
+    IDLE = "IDLE"
+    UNDERSTANDING = "UNDERSTANDING"
+    CLARIFICATION_REQUIRED = "CLARIFICATION_REQUIRED"
+    PLANNING = "PLANNING"
+    PLAN_READY = "PLAN_READY"
+    AWAITING_APPROVAL = "AWAITING_APPROVAL"
+    AWAITING_CONFIRMATION = "AWAITING_CONFIRMATION"
+    AWAITING_CLARIFICATION = "AWAITING_CLARIFICATION"
+    STARTING_BROWSER = "STARTING_BROWSER"
+    OBSERVING = "OBSERVING"
+    GROUNDING = "GROUNDING"
+    EXECUTING = "EXECUTING"
+    VERIFYING = "VERIFYING"
+    RECOVERING = "RECOVERING"
+    PAUSED_BY_USER = "PAUSED_BY_USER"
+    PARTIALLY_COMPLETED = "PARTIALLY_COMPLETED"
+    COMPLETED = "COMPLETED"
+    BLOCKED = "BLOCKED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    NEEDS_USER_INPUT = "NEEDS_USER_INPUT"
+    RECONCILIATION_REQUIRED = "RECONCILIATION_REQUIRED"
+
+class TaskType(str, Enum):
+    RESEARCH = "RESEARCH"
+    ACTION = "ACTION"
+    MIXED = "MIXED"
+
+class ActionType(str, Enum):
+    NAVIGATE = "navigate"
+    CLICK = "click"
+    TYPE = "type"
+    FILL = "fill"
+    SELECT = "select"
+    SCROLL = "scroll"
+    HOVER = "hover"
+    WAIT_FOR_ELEMENT = "wait_for_element"
+    EXTRACT_TEXT = "extract_text"
+    SCREENSHOT = "screenshot"
+    SWITCH_TAB = "switch_tab"
+    PRESS_KEY = "press_key"
+    FINISH = "finish"
+
+class RiskLevel(str, Enum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+class VerificationStatus(str, Enum):
+    PASSED = "PASSED"
+    FAILED = "FAILED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+
+class ApprovalStatus(str, Enum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+

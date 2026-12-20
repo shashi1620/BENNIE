@@ -1,0 +1,52 @@
+{
+  "dataset_version": "bennie_v1.0",
+  "raw_count": 387,
+  "accepted_count": 89,
+  "duplicates_removed": 298,
+  "malformed_removed": 0,
+  "secrets_redacted_count": 0,
+  "train_count": 51,
+  "val_count": 17,
+  "test_count": 21,
+  "train_tasks": [
+    "books_bench_27f78e",
+    "books_bench_f22e11",
+    "books_rerun_15f5b8",
+    "fail_malformed_4f8569",
+    "nav_mid_043516",
+    "nav_mid_205ac5",
+    "nav_mid_33b7ad",
+    "nav_mid_41ded3",
+    "nav_mid_532499",
+    "nav_mid_532a2c",
+    "nav_mid_d98a7f",
+    "nav_mid_e74d4f",
+    "task_17f78297",
+    "task_3862dea4",
+    "task_9380cfe5",
+    "task_b2ac9bb4",
+    "task_cfe1eb47",
+    "test_e2e_4cc9863a",
+    "test_search_0e434d",
+    "test_search_d0a6bd"
+  ],
+  "val_tasks": [
+    "before_bench_108f13",
+    "books_bench_8d39db",
+    "books_rerun_da1804",
+    "nav_mid_5df22e",
+    "nav_mid_b61755",
+    "quick_test_01"
+  ],
+  "test_tasks": [
+    "after_bench_303e93",
+    "task_e29afad3",
+    "test_e2e_0b0548a6",
+    "test_e2e_23428cdd",
+    "test_search_92dee3"
+  ],
+  "schema_validity_rate": 1.0,
+  "source_licenses": [
+    "internal_local_first"
+  ]
+}

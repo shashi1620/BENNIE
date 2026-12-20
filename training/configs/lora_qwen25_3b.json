@@ -1,0 +1,17 @@
+{
+  "template_status": "gated_untrained_reference_only",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "method": "qlora_4bit_nf4",
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "max_seq_length": 1536,
+  "learning_rate": 0.0002,
+  "num_train_epochs": 2,
+  "minimum_verified_examples_required": 100,
+  "minimum_hardware_ram_gb": 16,
+  "requires_gpu_for_training": true,
+  "notes": "Do not launch locally on Apple M1 8GB RAM; execute only when HardwareProfiler and ModelOptimizationEvaluator confirm both dataset threshold (>=100 verified examples) and hardware readiness."
+}
+

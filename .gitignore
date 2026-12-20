@@ -1,0 +1,106 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+env/
+ENV/
+.Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+*.pytest_cache
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+data/database/
+data/chromadb/
+backend/data/
+
+# Logs, PIDs, and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+.bennie_pids/
+
+# Runtime artifacts, caches, and screenshots
+data/temporary/
+data/downloads/
+data/evidence/
+data/screenshots/
+data/serpapi_cache.json
+data/serpapi_usage.json
+data/aegis_approvals.json
+data/aegis_hil_reviews.json
+data/phase1_acceptance_validation.json
+
+# Browser sessions
+browser_profiles/
+browser_sessions/
+storage_state.json
+auth_state.json
+
+# Local models
+*.gguf
+*.safetensors
+models_cache/
+
+# Node.js & Frontend build outputs
+node_modules/
+dist/
+build/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test & coverage output
+playwright-report/
+test-results/
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+*.cover
+coverage.xml
+
+# Local audit/demo/gstack artifacts
+AUDIT/
+DEMO/
+.gstack/*.log
+.gstack/analytics/
+
+# Third-party research paper binaries (see research/REFERENCES.md for citations)
+research/*.pdf

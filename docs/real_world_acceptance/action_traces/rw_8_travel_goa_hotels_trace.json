@@ -1,0 +1,13 @@
+[
+  {
+    "sequence": 1,
+    "action_type": "navigate",
+    "action_summary": "Opened https://www.booking.com/searchresults.html?ss=Goa%2C+India",
+    "expected_result": "Loaded https://www.booking.com/searchresults.html?ss=Goa%2C+India",
+    "actual_result": "Page.goto: net::ERR_ABORTED at https://www.booking.com/searchresults.html?ss=Goa%2C+India\nCall log:\n  - navigating to \"https://www.booking.com/searchresults.html?ss=Goa%2C+India\", waiting until \"domcontentloaded\"\n",
+    "status": "FAILED",
+    "verification_status": "FAILED",
+    "started_at": "2026-11-14T04:53:23.363373+00:00",
+    "completed_at": "2026-11-14T04:53:30.821549+00:00"
+  }
+]

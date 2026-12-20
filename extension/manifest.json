@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Bennie Companion Bridge",
+  "version": "2.0.0",
+  "description": "Opt-in local-first handover bridge to send the active tab URL and instruction to Bennie at http://127.0.0.1:8000.",
+  "permissions": ["activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Send Page to Bennie"
+  }
+}
+

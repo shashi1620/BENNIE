@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" aria-label="BENNIE Nine-Module Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0B1124"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="540" rx="16" fill="url(#archBg)"/>
+  <rect x="1" y="1" width="1158" height="538" rx="15" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">BENNIE NINE-MODULE CONTROL ARCHITECTURE</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Local-first closed-loop orchestration across reasoning, hybrid perception, safety gates, browser actuation, verification, and memory</text>
+
+  <!-- Layer 1: Cognitive & Control Plane -->
+  <rect x="32" y="88" width="1096" height="122" rx="12" fill="#0B132B" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+  <text x="50" y="110" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#818CF8">COGNITIVE &amp; GOVERNANCE PLANE</text>
+
+  <!-- User Input pill -->
+  <rect x="52" y="128" width="176" height="62" rx="10" fill="#111827" stroke="#475569" stroke-width="1.2"/>
+  <text x="140" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">USER INTENT</text>
+  <text x="140" y="173" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">Chat Mode / Work Mode</text>
+
+  <!-- CORTEX -->
+  <rect x="278" y="122" width="236" height="72" rx="10" fill="#121833" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="296" y="146" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#C4B5FD">CORTEX</text>
+  <text x="296" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Reasoning &amp; Planning</text>
+  <text x="296" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">Intent, clarification, qwen2.5:3b</text>
+
+  <!-- NEXUS -->
+  <rect x="564" y="122" width="246" height="72" rx="10" fill="#0E1B38" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="582" y="146" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#7DD3FC">NEXUS</text>
+  <text x="582" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Orchestration</text>
+  <text x="582" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">TaskRunner closed loop &amp; WS</text>
+
+  <!-- AEGIS -->
+  <rect x="860" y="122" width="246" height="72" rx="10" fill="#1F122B" stroke="#F472B6" stroke-width="1.6"/>
+  <text x="878" y="146" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#F9A8D4">AEGIS</text>
+  <text x="878" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Safety &amp; Approval</text>
+  <text x="878" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">SSRF, injection guard, HIL review</text>
+
+  <!-- Layer 2: Perception, Grounding & Execution -->
+  <rect x="32" y="234" width="1096" height="128" rx="12" fill="#0B132B" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+  <text x="50" y="256" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#38BDF8">PERCEPTION, GROUNDING &amp; EXECUTION PLANE</text>
+
+  <!-- OCULUS -->
+  <rect x="64" y="272" width="300" height="74" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="84" y="296" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#38BDF8">OCULUS</text>
+  <text x="84" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Perception</text>
+  <text x="84" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">DOMExtractor + VisionProvider (qwen2.5vl:3b)</text>
+
+  <!-- CROSSHAIR -->
+  <rect x="430" y="272" width="300" height="74" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="450" y="296" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#A5B4FC">CROSSHAIR</text>
+  <text x="450" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Grounding</text>
+  <text x="450" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">ID, CSS selector, fuzzy text &amp; bbox resolver</text>
+
+  <!-- STRIKER -->
+  <rect x="796" y="272" width="300" height="74" rx="10" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="816" y="296" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#60A5FA">STRIKER</text>
+  <text x="816" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Execution</text>
+  <text x="816" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">Playwright Chromium isolated BrowserContext</text>
+
+  <!-- Layer 3: Assurance & Persistence -->
+  <rect x="32" y="386" width="1096" height="124" rx="12" fill="#0B132B" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+  <text x="50" y="408" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#34D399">ASSURANCE, RECOVERY &amp; PERSISTENCE PLANE</text>
+
+  <!-- VERDICT -->
+  <rect x="64" y="422" width="300" height="74" rx="10" fill="#0D1F22" stroke="#10B981" stroke-width="1.5"/>
+  <text x="84" y="446" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#34D399">VERDICT</text>
+  <text x="84" y="465" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Verification</text>
+  <text x="84" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">GoalIntegrity &amp; evidence quality gate</text>
+
+  <!-- PHOENIX -->
+  <rect x="430" y="422" width="300" height="74" rx="10" fill="#1F1612" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="450" y="446" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#FBBF24">PHOENIX</text>
+  <text x="450" y="465" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Recovery</text>
+  <text x="450" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">Bounded retry, fallback &amp; checkpoints</text>
+
+  <!-- RECALL -->
+  <rect x="796" y="422" width="300" height="74" rx="10" fill="#16142B" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="816" y="446" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D8B4FE">RECALL</text>
+  <text x="816" y="465" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F8FAFC">Memory</text>
+  <text x="816" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94A3B8">SQLite store, nomic-embed-text, redaction</text>
+
+  <!-- Connectors -->
+  <line x1="228" y1="158" x2="274" y2="158" stroke="#A855F7" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <line x1="514" y1="158" x2="560" y2="158" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="810" y1="158" x2="856" y2="158" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <path d="M 687 194 L 687 224 L 214 224 L 214 268" fill="none" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="364" y1="309" x2="426" y2="309" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="730" y1="309" x2="792" y2="309" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 946 272 L 946 198" fill="none" stroke="#A855F7" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowPurple)"/>
+
+  <path d="M 946 346 L 946 374 L 214 374 L 214 418" fill="none" stroke="#34D399" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <line x1="364" y1="459" x2="426" y2="459" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <line x1="730" y1="459" x2="792" y2="459" stroke="#A855F7" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <path d="M 580 422 L 580 398 L 1114 398 L 1114 106 L 687 106 L 687 118" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+</svg>

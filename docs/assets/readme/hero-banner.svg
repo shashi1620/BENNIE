@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="BENNIE — Intelligence, closer to the device. Local-First Autonomous Browser Agent">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03050C"/>
+      <stop offset="55%" stop-color="#070D21"/>
+      <stop offset="100%" stop-color="#0D0B24"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="82%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="18%" cy="78%" r="42%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="mascotStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="45%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="mascotHood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="mascotWrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowBlue)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowPurple)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Subtle architectural node motif on right -->
+  <g opacity="0.26" stroke="#38BDF8" stroke-width="1">
+    <line x1="940" y1="68" x2="1060" y2="112"/>
+    <line x1="1060" y1="112" x2="1125" y2="196"/>
+    <line x1="940" y1="68" x2="995" y2="188"/>
+    <line x1="995" y1="188" x2="1125" y2="196"/>
+    <line x1="995" y1="188" x2="920" y2="256"/>
+    <circle cx="940" cy="68" r="4" fill="#38BDF8"/>
+    <circle cx="1060" cy="112" r="4.5" fill="#A855F7"/>
+    <circle cx="995" cy="188" r="4" fill="#38BDF8"/>
+    <circle cx="1125" cy="196" r="4" fill="#818CF8"/>
+    <circle cx="920" cy="256" r="3.5" fill="#7C3AED"/>
+  </g>
+
+  <!-- Stylized vector mark inspired by the official BENNIE 'b' capsule logo -->
+  <g transform="translate(88, 66)">
+    <circle cx="88" cy="96" r="82" fill="#0B132B" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="88" cy="96" r="74" fill="none" stroke="url(#accentLine)" stroke-width="1" stroke-opacity="0.4"/>
+    <!-- Vertical capsule stem -->
+    <rect x="44" y="28" width="38" height="118" rx="19" fill="url(#mascotStem)"/>
+    <!-- Rounded lower bowl -->
+    <circle cx="96" cy="108" r="46" fill="url(#mascotWrap)"/>
+    <path d="M 52 96 C 52 135, 86 154, 118 140 C 98 122, 74 102, 64 78 Z" fill="url(#mascotHood)" opacity="0.95"/>
+    <!-- Inner visor face -->
+    <ellipse cx="98" cy="110" rx="28" ry="22" fill="#F8FAFC"/>
+    <rect x="84" y="102" width="7" height="15" rx="3.5" fill="#1E1B4B"/>
+    <rect x="104" y="102" width="7" height="15" rx="3.5" fill="#1E1B4B"/>
+    <circle cx="87.5" cy="106" r="1.5" fill="#38BDF8"/>
+    <circle cx="107.5" cy="106" r="1.5" fill="#A855F7"/>
+  </g>
+
+  <!-- Research Badge -->
+  <g transform="translate(292, 68)">
+    <rect x="0" y="0" width="332" height="26" rx="13" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <circle cx="16" cy="13" r="4" fill="#38BDF8"/>
+    <text x="28" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#BAE6FD">ON-DEVICE VISUAL PERCEPTION RESEARCH</text>
+  </g>
+
+  <!-- Main Wordmark -->
+  <text x="292" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="3" fill="#F8FAFC">BENNIE</text>
+
+  <!-- Tagline -->
+  <text x="294" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#C4B5FD">Intelligence, closer to the device.</text>
+
+  <!-- Accent divider -->
+  <rect x="294" y="218" width="120" height="3" rx="1.5" fill="url(#accentLine)"/>
+
+  <!-- Subtitle -->
+  <text x="294" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="0.6" fill="#94A3B8">Local-First Autonomous Browser Agent  ·  DOM-First Hybrid Perception  ·  Verified Execution</text>
+</svg>

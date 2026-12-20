@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" style="background:#ffffff;font-family:-apple-system,sans-serif;">
+  <text x="70" y="28" font-size="16" font-weight="700" fill="#0f172a">Grounding Accuracy by Perception Mode</text>
+  <text x="70" y="47" font-size="12" fill="#64748b">BENNIE 30-case benchmark (Vision-only evaluated on n=9 stratified subset)</text>
+  <line x1="70" y1="65" x2="70" y2="275" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="70" y1="275" x2="650" y2="275" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="147" y="135" width="90" height="140" rx="4" fill="#3b82f6"/><text x="192" y="127" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">66.7%</text><text x="192" y="297" text-anchor="middle" font-size="12" fill="#334155">DOM-Only (n=30)</text><rect x="314" y="182" width="90" height="93" rx="4" fill="#f59e0b"/><text x="359" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">44.4%</text><text x="359" y="297" text-anchor="middle" font-size="12" fill="#334155">Vision-Only (n=9)</text><rect x="481" y="114" width="90" height="161" rx="4" fill="#10b981"/><text x="526" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">76.7%</text><text x="526" y="297" text-anchor="middle" font-size="12" fill="#334155">Hybrid DOM+Vision (n=30)</text>
+</svg>

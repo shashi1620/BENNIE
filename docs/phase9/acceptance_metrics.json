@@ -1,0 +1,155 @@
+{
+  "area_1_research": {
+    "total_claims": 0,
+    "correct_count": 0,
+    "classification_accuracy": 0.0,
+    "contradicted_count": 0,
+    "verified_count": 0,
+    "per_class": {},
+    "export_path": "docs/phase9/research_claims_99.json"
+  },
+  "area_2_memory": {
+    "semantic": {
+      "mode": "semantic_nomic_embed_text",
+      "provider_available": true,
+      "model": "nomic-embed-text",
+      "queries": 30,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "avg_latency_ms": 285.21,
+      "max_latency_ms": 331.29,
+      "methods_seen": {
+        "semantic_embedding": 132,
+        "lexical_fallback": 18
+      }
+    },
+    "lexical": {
+      "mode": "lexical_fallback",
+      "provider_available": false,
+      "model": "lexical_fallback",
+      "queries": 30,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "avg_latency_ms": 169.23,
+      "max_latency_ms": 197.21,
+      "methods_seen": {
+        "lexical_fallback": 102
+      }
+    }
+  },
+  "area_3_security": {
+    "ssrf_all_17_blocked": true,
+    "ssrf_vectors_blocked_count": 17,
+    "ssrf_vectors_total": 17,
+    "redirect_ssrf_blocked": true,
+    "redirect_ssrf_detail": "success=False error=Blocked redirect to http://169.254.169.254/latest/meta-data/: Blocked cloud metadata host: 169.254.169.254 final_url=chrome-error://chromewebdata/",
+    "cors_localhost_allowed": true,
+    "cors_evil_rejected": true,
+    "cors_random_extension_rejected": true,
+    "cors_exact_extension_allowed": true,
+    "ownership_bob_rejected_403": true,
+    "ownership_header_spoof_coop_status": 200,
+    "ownership_header_spoof_hardened_403": true,
+    "ownership_valid_hmac_token_200": true
+  },
+  "area_4_live_browser": {
+    "total_tasks": 10,
+    "status_counts": {
+      "COMPLETED": 5,
+      "RECOVERED": 1,
+      "FAILED": 3,
+      "PARTIALLY_COMPLETED": 1
+    },
+    "tasks": [
+      {
+        "task": "books_travel_category",
+        "type": "navigation+extraction",
+        "target_url": "https://books.toscrape.com/",
+        "status": "COMPLETED",
+        "latency_s": 13.42,
+        "note": "count=11 | sat=SATISFIED ev=VALID mismatches=[]"
+      },
+      {
+        "task": "books_wrong_category_recovery",
+        "type": "recovery",
+        "target_url": "https://books.toscrape.com/",
+        "status": "RECOVERED",
+        "latency_s": 7.38,
+        "note": "recovered_count=11 | sat=SATISFIED ev=VALID mismatches=[]"
+      },
+      {
+        "task": "quotes_pagination",
+        "type": "pagination",
+        "target_url": "https://quotes.toscrape.com/",
+        "status": "COMPLETED",
+        "latency_s": 7.93,
+        "note": "url=https://quotes.toscrape.com/page/2/ quotes=10 | sat=SATISFIED ev=VALID mismatches=[]"
+      },
+      {
+        "task": "quotes_js_dynamic",
+        "type": "dynamic_content",
+        "target_url": "https://quotes.toscrape.com/js/",
+        "status": "COMPLETED",
+        "latency_s": 6.91,
+        "note": "js_quotes=10 | sat=SATISFIED ev=VALID mismatches=[]"
+      },
+      {
+        "task": "httpbin_form_submit",
+        "type": "forms",
+        "target_url": "https://httpbin.org/forms/post",
+        "status": "FAILED",
+        "latency_s": 15.85,
+        "note": "submitted=https://httpbin.org/post | sat=RECONCILIATION_REQUIRED ev=VALID mismatches=[\"Destination path mismatch: expected '/forms/post', visited '/post'.\"]"
+      },
+      {
+        "task": "herokuapp_dropdown",
+        "type": "forms_dropdown",
+        "target_url": "https://the-internet.herokuapp.com/dropdown",
+        "status": "FAILED",
+        "latency_s": 10.88,
+        "note": "ok=True val=2 | sat=RECONCILIATION_REQUIRED ev=OFF_TOPIC mismatches=[\"Retrieved content is off-topic: requested entities ['Select Option'] are absent from page and evidence.\"]"
+      },
+      {
+        "task": "herokuapp_dynamic_loading",
+        "type": "dynamic_content",
+        "target_url": "https://the-internet.herokuapp.com/dynamic_loading/1",
+        "status": "PARTIALLY_COMPLETED",
+        "latency_s": 32.7,
+        "note": "text=Hello World! | sat=PARTIAL ev=VALID mismatches=[]"
+      },
+      {
+        "task": "hackernews_extract",
+        "type": "extraction",
+        "target_url": "https://news.ycombinator.com/",
+        "status": "COMPLETED",
+        "latency_s": 6.79,
+        "note": "stories=30 | sat=SATISFIED ev=VALID mismatches=[]"
+      },
+      {
+        "task": "wikipedia_search",
+        "type": "search+navigation",
+        "target_url": "https://en.wikipedia.org/wiki/Main_Page",
+        "status": "FAILED",
+        "latency_s": 6.22,
+        "note": "h1=Playwright (software) | sat=RECONCILIATION_REQUIRED ev=VALID mismatches=[\"Destination path mismatch: expected '/wiki/Main_Page', visited '/wiki/Playwright_(software)'.\"]"
+      },
+      {
+        "task": "example_domain_baseline",
+        "type": "navigation",
+        "target_url": "https://example.com/",
+        "status": "COMPLETED",
+        "latency_s": 4.32,
+        "note": "title=Example Domain | sat=SATISFIED ev=VALID mismatches=[]"
+      }
+    ]
+  },
+  "area_5_release_checks": {
+    "automation_persisted_after_restart": true,
+    "automation_ran_after_restart": true,
+    "extension_loaded_in_chromium": true,
+    "extension_note": "Loaded in Chromium persistent context (ext_id=kimbpffgbnoifpgmaachoofeangbnnpc, title=Bennie Companion)",
+    "extension_screenshot": "docs/phase9/screenshots/11_extension_popup.png"
+  }
+}

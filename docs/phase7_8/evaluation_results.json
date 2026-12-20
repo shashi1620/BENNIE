@@ -1,0 +1,268 @@
+{
+  "hardware": {
+    "machine": "arm64",
+    "cpu_brand": "Apple M1",
+    "cpu_count": 8,
+    "total_ram_gb": 8.0,
+    "process_rss_mb": 44.19,
+    "installed_ml_packages": {},
+    "ollama_reachable": true,
+    "ollama_models": [
+      {
+        "name": "qwen2.5:3b",
+        "size_gb": 1.8,
+        "parameter_size": "3.1B",
+        "quantization": "Q4_K_M"
+      }
+    ],
+    "local_finetuning_feasible": false,
+    "feasibility_reason": "Local LoRA fine-tuning disabled on Apple M1 (8.0 GB unified RAM < 16 GB minimum; 3B adapter training risks severe swap/OOM and requires external GPU compute)."
+  },
+  "dataset_manifest": {
+    "dataset_version": "bennie_v1.0",
+    "raw_count": 387,
+    "accepted_count": 89,
+    "duplicates_removed": 298,
+    "malformed_removed": 0,
+    "secrets_redacted_count": 0,
+    "train_count": 51,
+    "val_count": 17,
+    "test_count": 21,
+    "train_tasks": [
+      "books_bench_27f78e",
+      "books_bench_f22e11",
+      "books_rerun_15f5b8",
+      "fail_malformed_4f8569",
+      "nav_mid_043516",
+      "nav_mid_205ac5",
+      "nav_mid_33b7ad",
+      "nav_mid_41ded3",
+      "nav_mid_532499",
+      "nav_mid_532a2c",
+      "nav_mid_d98a7f",
+      "nav_mid_e74d4f",
+      "task_17f78297",
+      "task_3862dea4",
+      "task_9380cfe5",
+      "task_b2ac9bb4",
+      "task_cfe1eb47",
+      "test_e2e_4cc9863a",
+      "test_search_0e434d",
+      "test_search_d0a6bd"
+    ],
+    "val_tasks": [
+      "before_bench_108f13",
+      "books_bench_8d39db",
+      "books_rerun_da1804",
+      "nav_mid_5df22e",
+      "nav_mid_b61755",
+      "quick_test_01"
+    ],
+    "test_tasks": [
+      "after_bench_303e93",
+      "task_e29afad3",
+      "test_e2e_0b0548a6",
+      "test_e2e_23428cdd",
+      "test_search_92dee3"
+    ],
+    "schema_validity_rate": 1.0,
+    "source_licenses": [
+      "internal_local_first"
+    ]
+  },
+  "split_validation": {
+    "train": {
+      "total": 51,
+      "valid": 51,
+      "validity_rate": 1.0,
+      "errors": []
+    },
+    "val": {
+      "total": 17,
+      "valid": 17,
+      "validity_rate": 1.0,
+      "errors": []
+    },
+    "test": {
+      "total": 21,
+      "valid": 21,
+      "validity_rate": 1.0,
+      "errors": []
+    }
+  },
+  "evaluations": {
+    "heuristic_fallback": {
+      "candidate_name": "local_heuristic_fallback",
+      "provider_class": "LocalHeuristicProvider",
+      "model_name": "deterministic_local_heuristic",
+      "cases_total": 6,
+      "schema_valid_count": 6,
+      "schema_validity_rate": 1.0,
+      "action_match_count": 4,
+      "action_accuracy": 0.6667,
+      "target_eligible_count": 1,
+      "target_match_count": 0,
+      "target_grounding_accuracy": 0.0,
+      "avg_latency_ms": 0.03,
+      "p95_latency_ms": 0.01,
+      "process_rss_mb": 53.17,
+      "failures": [
+        {
+          "case_id": "eval_02_submit_after_fill",
+          "expected_actions": [
+            "click",
+            "press_key"
+          ],
+          "got_action": "fill",
+          "expected_targets": [
+            2
+          ],
+          "got_target": 1
+        },
+        {
+          "case_id": "eval_04_finish_with_evidence",
+          "expected_actions": [
+            "finish"
+          ],
+          "got_action": "extract_text",
+          "expected_targets": [],
+          "got_target": null
+        }
+      ]
+    },
+    "qwen25_3b_primary": {
+      "candidate_name": "ollama_qwen2.5_3b_primary",
+      "provider_class": "APIModelProvider",
+      "model_name": "qwen2.5:3b",
+      "cases_total": 6,
+      "schema_valid_count": 6,
+      "schema_validity_rate": 1.0,
+      "action_match_count": 3,
+      "action_accuracy": 0.5,
+      "target_eligible_count": 4,
+      "target_match_count": 3,
+      "target_grounding_accuracy": 0.75,
+      "avg_latency_ms": 8963.61,
+      "p95_latency_ms": 8999.05,
+      "process_rss_mb": 53.19,
+      "failures": [
+        {
+          "case_id": "eval_01_search_input",
+          "expected_actions": [
+            "fill",
+            "type",
+            "extract_text"
+          ],
+          "got_action": "click",
+          "expected_targets": [
+            1
+          ],
+          "got_target": 2
+        },
+        {
+          "case_id": "eval_04_finish_with_evidence",
+          "expected_actions": [
+            "finish"
+          ],
+          "got_action": "extract_text",
+          "expected_targets": [],
+          "got_target": null
+        },
+        {
+          "case_id": "eval_05_extract_page",
+          "expected_actions": [
+            "extract_text",
+            "finish"
+          ],
+          "got_action": "click",
+          "expected_targets": [],
+          "got_target": 1
+        }
+      ]
+    },
+    "model_router": {
+      "candidate_name": "model_router_fallback_path",
+      "provider_class": "ModelRouter",
+      "model_name": "deterministic_local_heuristic",
+      "cases_total": 6,
+      "schema_valid_count": 6,
+      "schema_validity_rate": 1.0,
+      "action_match_count": 4,
+      "action_accuracy": 0.6667,
+      "target_eligible_count": 1,
+      "target_match_count": 0,
+      "target_grounding_accuracy": 0.0,
+      "avg_latency_ms": 0.04,
+      "p95_latency_ms": 0.09,
+      "process_rss_mb": 53.19,
+      "failures": [
+        {
+          "case_id": "eval_02_submit_after_fill",
+          "expected_actions": [
+            "click",
+            "press_key"
+          ],
+          "got_action": "fill",
+          "expected_targets": [
+            2
+          ],
+          "got_target": 1
+        },
+        {
+          "case_id": "eval_04_finish_with_evidence",
+          "expected_actions": [
+            "finish"
+          ],
+          "got_action": "extract_text",
+          "expected_targets": [],
+          "got_target": null
+        }
+      ]
+    },
+    "router_status": {
+      "policy": "auto",
+      "primary_provider": "APIModelProvider",
+      "primary_model": "qwen2.5:3b",
+      "fallback_provider": "LocalHeuristicProvider",
+      "fallback_model": "deterministic_local_heuristic",
+      "circuit_open": false,
+      "consecutive_primary_failures": 0,
+      "calls_by_provider": {
+        "LocalHeuristicProvider": 6
+      },
+      "fallbacks_triggered": 0,
+      "last_selected_provider": "LocalHeuristicProvider",
+      "last_route_reason": "policy=fallback_only, circuit_open=False, retry=0",
+      "avg_primary_latency_ms": 0.0
+    }
+  },
+  "finetuning_gate": {
+    "should_finetune_locally": false,
+    "should_consider_remote_lora": false,
+    "acceptance_passed": false,
+    "reasons": [
+      "Measured gap on 'ollama_qwen2.5_3b_primary' (schema=100%, action=50%, dataset=89 trajectories).",
+      "Verified trajectory dataset size (89) is below 100-sample minimum for generalizable LoRA training.",
+      "Local LoRA fine-tuning disabled on Apple M1 (8.0 GB unified RAM < 16 GB minimum; 3B adapter training risks severe swap/OOM and requires external GPU compute)."
+    ],
+    "hardware": {
+      "machine": "arm64",
+      "cpu_brand": "Apple M1",
+      "cpu_count": 8,
+      "total_ram_gb": 8.0,
+      "process_rss_mb": 44.19,
+      "installed_ml_packages": {},
+      "ollama_reachable": true,
+      "ollama_models": [
+        {
+          "name": "qwen2.5:3b",
+          "size_gb": 1.8,
+          "parameter_size": "3.1B",
+          "quantization": "Q4_K_M"
+        }
+      ],
+      "local_finetuning_feasible": false,
+      "feasibility_reason": "Local LoRA fine-tuning disabled on Apple M1 (8.0 GB unified RAM < 16 GB minimum; 3B adapter training risks severe swap/OOM and requires external GPU compute)."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "sequence": 1,
+    "action_type": "navigate",
+    "action_summary": "Opened https://www.google.com/search?q=WebAssembly+system+interface",
+    "expected_result": "Loaded https://www.google.com/search?q=WebAssembly+system+interface",
+    "actual_result": "HTTP 429 loading https://www.google.com/search?q=WebAssembly+system+interface",
+    "status": "FAILED",
+    "verification_status": "FAILED",
+    "started_at": "2026-11-14T04:53:03.380490+00:00",
+    "completed_at": "2026-11-14T04:53:04.734267+00:00"
+  }
+]

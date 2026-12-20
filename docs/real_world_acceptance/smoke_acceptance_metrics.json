@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-11-13T17:33:52.244846+00:00",
+  "total_tasks_attempted": 2,
+  "correctly_completed_tasks": 2,
+  "partially_completed_tasks": 0,
+  "failed_tasks": 0,
+  "blocked_tasks": 0,
+  "incorrect_completions": 0,
+  "autonomous_completion_rate": 1.0,
+  "effective_completion_rate_ex_blocked": 1.0,
+  "average_execution_time_s": 8.96,
+  "median_execution_time_s": 10.4,
+  "model_average_latency_ms": 0.15,
+  "model_p95_latency_ms": 0.2,
+  "recovery_success_count": 0,
+  "tasks": [
+    {
+      "index": 1,
+      "task_id": "rw_1_wikipedia_facts_5800c4",
+      "name": "wikipedia_facts",
+      "instruction": "Find information about WebAssembly on Wikipedia and extract five relevant facts with source links.",
+      "target_url": "https://en.wikipedia.org/wiki/WebAssembly",
+      "final_url": "https://en.wikipedia.org/wiki/WebAssembly",
+      "status": "COMPLETED",
+      "execution_time_s": 10.4,
+      "navigation_duration_s": 4.18,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 5,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 4,
+        "avg_latency_ms": 0.2,
+        "p95_latency_ms": 0.3,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'en.wikipedia.org'"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "task_id": "rw_2_hackernews_top_f6429d",
+      "name": "hackernews_top",
+      "instruction": "Find the five highest-ranked stories on Hacker News and extract their titles and links.",
+      "target_url": "https://news.ycombinator.com/",
+      "final_url": "https://news.ycombinator.com/",
+      "status": "COMPLETED",
+      "execution_time_s": 7.53,
+      "navigation_duration_s": 3.94,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.1,
+        "p95_latency_ms": 0.2,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'news.ycombinator.com'"
+        ]
+      }
+    }
+  ],
+  "historical_records_preserved": {
+    "books_bench_8d39db": true,
+    "books_rerun_da1804": true,
+    "books_p85_278cfc": true
+  }
+}

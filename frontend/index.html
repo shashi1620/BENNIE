@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bennie — Make it happen</title>
+  <script>
+    (function() {
+      try {
+        var pref = localStorage.getItem("bennie_theme_pref") || "light";
+        var eff = pref === "system"
+          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : (pref === "dark" ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", eff);
+        document.addEventListener("DOMContentLoaded", function() {
+          var imgs = document.querySelectorAll("img.theme-logo");
+          var target = eff === "dark" ? "/assets/brand/bennie-logo-dark.png" : "/assets/brand/bennie-logo-light.png";
+          imgs.forEach(function(im) { if (im.getAttribute("src") !== target) im.setAttribute("src", target); });
+        });
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="/assets/brand/bennie-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Part A: Full-Screen Auth Gate -->
+  <div id="authGateOverlay" class="auth-gate-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <img src="/assets/brand/bennie-logo-light.png" alt="Bennie — make it happen." class="auth-gate-logo theme-logo">
+        <h2 id="authGateTitle" class="auth-gate-title">Welcome to Bennie</h2>
+        <p class="auth-gate-subtitle">Your local-first autonomous web agent</p>
+      </div>
+
+      <div class="auth-gate-tabs" role="tablist">
+        <button type="button" id="authTabSignup" class="auth-tab-btn active" role="tab" aria-selected="true">Sign up</button>
+        <button type="button" id="authTabLogin" class="auth-tab-btn" role="tab" aria-selected="false">Log in</button>
+      </div>
+
+      <div id="authGateError" class="auth-gate-error" style="display:none;" role="alert"></div>
+
+      <!-- Sign Up Form (Primary: Name, Email, Optional Organization, No Password) -->
+      <form id="authSignupForm" class="auth-gate-form">
+        <div class="form-group">
+          <label class="form-label" for="authSignupName">Full name</label>
+          <input type="text" id="authSignupName" class="setting-input" placeholder="Your name" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authSignupEmail">Email</label>
+          <input type="email" id="authSignupEmail" class="setting-input" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authSignupOrg">Organization (Optional)</label>
+          <input type="text" id="authSignupOrg" class="setting-input" placeholder="College or company name" autocomplete="organization">
+        </div>
+        <button type="submit" id="authSignupSubmitBtn" class="btn btn-primary auth-submit-btn">Create account</button>
+      </form>
+
+      <!-- Log In Form (Returning User Email) -->
+      <form id="authLoginForm" class="auth-gate-form" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="authLoginEmail">Email</label>
+          <input type="email" id="authLoginEmail" class="setting-input" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <button type="submit" id="authLoginSubmitBtn" class="btn btn-primary auth-submit-btn">Log in</button>
+      </form>
+
+      <div class="auth-gate-divider"><span>or</span></div>
+
+      <button type="button" id="authGuestBtn" class="btn btn-secondary auth-guest-btn">Continue as guest</button>
+      <p class="auth-guest-note">Guest sessions stay local and are cleared on log out.</p>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/brand/bennie-logo-light.png" alt="Bennie — make it happen." class="brand-logo-img theme-logo">
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" data-tab="chats">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Chats</span>
+        </button>
+
+        <button class="nav-item" data-tab="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Tasks</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-tab="observability">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Observability</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="main-canvas">
+      <!-- Top Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="system-badge" id="systemStatusBadge">● Local-first Engine Ready</span>
+        </div>
+        <div class="header-center" style="position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:12px;">
+          <div id="modeSwitchGroup" class="mode-segmented-switch" role="group" aria-label="Interaction mode">
+            <button type="button" id="modeBtnChat" class="mode-seg-btn" data-mode="chat">Chat</button>
+            <button type="button" id="modeBtnWork" class="mode-seg-btn active" data-mode="work">Work</button>
+          </div>
+          <span id="modeIndicator" class="mode-badge" style="display:none;">Work Mode</span>
+        </div>
+        <div class="header-right" style="position:relative; display:flex; align-items:center; gap:12px;">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <!-- User Avatar with Dropdown -->
+          <div class="user-menu" style="position:relative;">
+            <button class="user-avatar" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" title="User menu">S</button>
+            <div class="user-dropdown" id="userDropdown" style="display:none; position:absolute; top:100%; right:0; margin-top:8px; min-width:200px; background:var(--color-bg-secondary); border:1px solid var(--color-border); border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:100; overflow:hidden;">
+              <div style="padding:12px 16px; border-bottom:1px solid var(--color-border);">
+                <div id="authUserName" style="font-weight:600; color:var(--color-text-primary);">Guest</div>
+                <div id="authUserSubtitle" style="font-size:12px; color:var(--color-text-secondary);">Local session</div>
+              </div>
+              <div style="padding:4px;">
+                <button class="dropdown-item" id="demoSignupMenuItem" style="width:100%; text-align:left; padding:10px 12px; background:none; border:none; border-radius:6px; color:var(--color-text-primary); font-size:14px; cursor:pointer; display:flex; align-items:center; gap:10px; transition:background 0.15s;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:var(--color-primary-600);">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Sign Up</span>
+                </button>
+                <button class="dropdown-item" id="settingsMenuItem" style="width:100%; text-align:left; padding:10px 12px; background:none; border:none; border-radius:6px; color:var(--color-text-primary); font-size:14px; cursor:pointer; display:flex; align-items:center; gap:10px; transition:background 0.15s;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                  <span>Settings</span>
+                </button>
+                <button class="dropdown-item" id="logoutMenuItem" style="width:100%; text-align:left; padding:10px 12px; background:none; border:none; border-radius:6px; color:#dc2626; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:10px; transition:background 0.15s;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  <span>Log out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Demo Signup Modal -->
+      <div id="demoSignupModal" class="modal-overlay" style="display:none;">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="demoSignupTitle">
+          <div class="modal-header">
+            <h3 id="demoSignupTitle">Sign Up for Bennie</h3>
+            <button class="modal-close" onclick="closeDemoSignupModal()" aria-label="Close modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p style="color:var(--color-text-secondary); margin-bottom:20px;">Join the waitlist for early access to BENNIE — your autonomous AI browser operator.</p>
+            <form id="demoSignupForm" onsubmit="submitDemoSignup(event)">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label" for="demoName">Full Name</label>
+                <input type="text" id="demoName" class="setting-input" placeholder="Your name" required autocomplete="name">
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label" for="demoEmail">Work Email</label>
+                <input type="email" id="demoEmail" class="setting-input" placeholder="you@company.com" required autocomplete="email">
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label" for="demoCompany">Company / Organization</label>
+                <input type="text" id="demoCompany" class="setting-input" placeholder="Company name" autocomplete="organization">
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label" for="demoUseCase">Primary Use Case</label>
+                <select id="demoUseCase" class="setting-input" required>
+                  <option value="">Select a use case</option>
+                  <option value="research">Automated Research & Analysis</option>
+                  <option value="browser_automation">Browser Task Automation</option>
+                  <option value="data_extraction">Data Extraction & Monitoring</option>
+                  <option value="workflow_automation">Workflow & Process Automation</option>
+                  <option value="comparison">Product/Service Comparison</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:20px;">
+                <label class="form-label" for="demoMessage">What would you like Bennie to do for you? (Optional)</label>
+                <textarea id="demoMessage" class="setting-input" rows="3" placeholder="Describe your workflow or task..."></textarea>
+              </div>
+              <div style="display:flex; gap:12px; justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeDemoSignupModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="background:linear-gradient(135deg,#2563EB 0%,#7C3AED 100%);">Request Access</button>
+              </div>
+            </form>
+            <div id="demoSignupSuccess" style="display:none; text-align:center; padding:24px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" style="width:48px; height:48px; margin-bottom:16px;">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <h4 style="color:var(--color-text-primary); margin-bottom:8px;">Thanks for your interest!</h4>
+              <p style="color:var(--color-text-secondary);">We'll be in touch soon with access details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Home -->
+      <section id="view-home" class="content-view active">
+        <div class="home-hero">
+          <div class="mascot-container">
+            <img src="/assets/brand/bennie-logo-light.png" alt="Bennie — make it happen." class="hero-brand-logo theme-logo">
+          </div>
+
+          <!-- Central Task Composer -->
+          <div class="composer-container">
+            <form id="taskComposerForm" class="composer-form">
+              <button type="button" class="composer-action-btn clip-btn" title="Add attachment or URL (Ctrl+U)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+              </button>
+
+              <input
+                type="text"
+                id="taskInput"
+                class="composer-input"
+                placeholder="Tell Bennie what you want done..."
+                autocomplete="off"
+                required
+              />
+
+              <button type="button" class="composer-action-btn mic-btn" id="voiceInputBtn" title="Voice input (Ctrl+Shift+V)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span class="voice-visual-feedback" id="voiceFeedback" aria-hidden="true" hidden>
+                  <span class="voice-wave"></span>
+                  <span class="voice-wave"></span>
+                  <span class="voice-wave"></span>
+                  <span class="voice-status-text">Listening...</span>
+                </span>
+              </button>
+
+              <button type="submit" id="submitTaskBtn" class="composer-submit-btn" title="Execute task (Cmd+Enter)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Active Task Workspace -->
+      <section id="view-workspace" class="content-view">
+        <div class="workspace-header">
+          <div class="workspace-title-box">
+            <h2 id="wsTaskTitle">Task in progress</h2>
+            <div class="workspace-meta">
+              <span id="wsStatusBadge" class="status-badge">STARTING</span>
+              <span id="wsTaskId" class="task-id-text">task_id</span>
+              <div id="compactStatusIndicator" class="compact-status-indicator" aria-live="polite">
+                <span class="compact-status-dot"></span>
+                <span id="compactStatusText" class="compact-status-text">Initializing…</span>
+                <div class="compact-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <span id="compactProgressFill" class="compact-progress-fill"></span>
+                </div>
+                <span id="compactProgressPercent" class="compact-progress-percent">0%</span>
+              </div>
+            </div>
+          </div>
+          <div class="workspace-actions">
+            <button id="wsTraceBtn" class="btn btn-secondary" title="Open trace timeline & diagnostics for this task (Ctrl+T)">Trace & Replay</button>
+            <button id="newTaskBtn" class="btn btn-primary" title="Start a new task (Ctrl+N)">＋ New Task</button>
+            <button id="pauseTaskBtn" class="btn btn-secondary" title="Pause task (Ctrl+P)">Pause</button>
+            <button id="resumeTaskBtn" class="btn btn-secondary" style="display:none;" title="Resume task (Ctrl+P)">Resume</button>
+            <button id="cancelTaskBtn" class="btn btn-danger" title="Stop task (Escape)">Stop</button>
+          </div>
+        </div>
+
+        <!-- Unified Structured Result Card (Clean answer-first deliverable) -->
+        <div id="structuredResultCard" class="structured-result-card" style="display:none;" aria-live="polite">
+          <div class="src-header">
+            <div>
+              <span id="srcStatusBadge" class="src-status-pill">Success</span>
+              <h3 id="srcTitle" class="src-title">Task Result</h3>
+            </div>
+            <div class="src-meta">
+              <span id="srcDuration" class="src-duration">0 ms</span>
+              <button type="button" id="runAnotherTaskBtn" class="btn btn-primary">Run another task</button>
+            </div>
+          </div>
+          <p id="srcSummary" class="src-summary"></p>
+          <div id="srcDeliverableSection" class="src-section" style="display:none;"></div>
+          <div id="srcFieldsSection" class="src-section" style="display:none;">
+            <h4>Requested Details</h4>
+            <table class="src-fields-table">
+              <thead><tr><th>Field</th><th>Value</th></tr></thead>
+              <tbody id="srcFieldsBody"></tbody>
+            </table>
+          </div>
+          <div id="srcSourcesSection" class="src-section" style="display:none;">
+            <h4>Evidence &amp; Sources</h4>
+            <ul id="srcSourcesList" class="src-sources-list"></ul>
+            <div id="srcMissingEvidenceWrap" style="display:none; margin-top:10px;">
+              <strong style="font-size:12px; color:#b45309;">Missing Evidence:</strong>
+              <ul id="srcMissingEvidenceList" class="src-warnings-list"></ul>
+            </div>
+            <div id="srcRejectedSourcesWrap" style="display:none; margin-top:10px;">
+              <strong style="font-size:12px; color:#64748b;">Rejected / Filtered Candidates:</strong>
+              <ul id="srcRejectedSourcesList" class="src-sources-list"></ul>
+            </div>
+          </div>
+          <div id="srcFilesSection" class="src-section" style="display:none;">
+            <h4>Downloadable Files</h4>
+            <ul id="srcFilesList" class="src-files-list"></ul>
+          </div>
+          <div id="srcWarningsSection" class="src-section src-warnings-section" style="display:none;">
+            <h4>Notes &amp; Incomplete Objectives</h4>
+            <ul id="srcWarningsList" class="src-warnings-list"></ul>
+          </div>
+          <div id="srcExecSummary" class="src-exec-summary" style="display:none;"></div>
+        </div>
+
+        <!-- High-Risk Approval Alert Banner -->
+        <div id="approvalBanner" class="approval-banner" style="display:none;">
+          <div class="approval-content">
+            <div class="approval-icon">⚠️</div>
+            <div class="approval-text">
+              <strong id="approvalTitle">High-Risk Action Requires Your Approval</strong>
+              <p id="approvalDesc">Bennie is requesting permission to execute an action.</p>
+            </div>
+          </div>
+          <div class="approval-buttons">
+            <button id="approveBtn" class="btn btn-primary" style="background:#10B981;color:white;">Approve</button>
+            <button id="rejectBtn" class="btn btn-danger">Reject</button>
+          </div>
+        </div>
+
+        <!-- Plan Confirmation Banner (AWAITING_CONFIRMATION) -->
+        <div id="planConfirmBanner" class="approval-banner plan-confirm-banner" style="display:none;">
+          <div class="approval-content">
+            <div class="approval-icon">📋</div>
+            <div class="approval-text">
+              <strong id="planConfirmTitle">Plan Ready for Confirmation</strong>
+              <p id="planConfirmDesc">Review the execution plan below and confirm to start browser automation.</p>
+            </div>
+          </div>
+          <div class="approval-buttons">
+            <button id="confirmPlanBtn" class="btn btn-primary" style="background:#10B981;color:white;">Confirm & Start</button>
+            <button id="rejectPlanBtn" class="btn btn-danger">Cancel Task</button>
+          </div>
+        </div>
+
+        <!-- Clarification Needed Banner -->
+        <div id="clarificationBanner" class="clarification-banner" style="display:none;">
+          <div class="clarification-header">
+            <div class="clarification-icon">💬</div>
+            <div>
+              <strong>Clarification Needed Before Execution</strong>
+              <p style="font-size: 13px; color: #1E3A8A; margin-top: 2px;">Bennie needs more details to formulate a safe and accurate execution plan.</p>
+            </div>
+          </div>
+          <ul id="clarificationQuestionsList" class="clarification-questions-list">
+            <!-- Dynamically populated -->
+          </ul>
+          <div class="clarification-form">
+            <input type="text" id="clarificationInput" class="clarification-input" placeholder="Type your response here..." />
+            <button id="submitClarificationBtn" class="btn btn-primary" style="background:#2563EB;color:white;white-space:nowrap;">Submit Response</button>
+            <button id="cancelClarificationBtn" class="btn btn-danger" style="white-space:nowrap;">Cancel Task</button>
+          </div>
+        </div>
+
+        <!-- Verdict Final Banner -->
+        <div id="verdictBanner" class="verdict-banner" style="display:none;">
+          <div id="verdictContent" class="verdict-content"></div>
+          <div class="verdict-actions">
+            <button class="btn btn-secondary" onclick="hideVerdictBanner()">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Goal Integrity Recovery Hint Banner -->
+        <div id="recoveryHintBanner" class="recovery-hint-banner" style="display:none;">
+          <div id="recoveryHintContent" class="recovery-hint-content"></div>
+          <div class="recovery-hint-actions">
+            <button class="btn btn-primary" onclick="requestReplanWithHint()">Replan with Hint</button>
+            <button class="btn btn-secondary" onclick="hideRecoveryHintBanner()">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Task Reconciliation Required Banner -->
+        <div id="reconciliationBanner" class="reconciliation-banner" style="display:none;">
+          <div id="reconciliationContent" class="reconciliation-content"></div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left Column: Plan & Timeline -->
+          <div class="ws-col-left">
+            <div id="cortexPlanCard" class="card plan-card" style="display:none;">
+              <h3 class="card-title">Cortex Goal Understanding & Plan</h3>
+              <div id="planUnderstandingBox" class="plan-understanding-card" style="display:none;">
+                <div class="plan-understanding-title">
+                  <span>Structured Goal Understanding</span>
+                  <span id="planIntentBadge" class="kpi-tag tag-purple">RESEARCH</span>
+                </div>
+                <div id="planGoalText" class="plan-goal-text"></div>
+                <div id="planConstraintsGroup" class="constraints-tags-group"></div>
+              </div>
+              <div id="subtasksList" class="subtasks-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <div class="card timeline-card">
+              <div class="card-header-flex">
+                <h3 class="card-title">Action Timeline & Verification</h3>
+                <button class="collapse-toggle" id="stepsToggle" aria-expanded="true" aria-controls="stepsContent" title="Toggle timeline">
+                  <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div id="stepsContent" class="collapsible-content">
+                <div id="stepsTimeline" class="timeline-list">
+                  <!-- Dynamically populated -->
+                </div>
+                <div id="verificationChecksSection" class="verification-checks-section" style="display:none;">
+                  <h4 class="verification-checks-title">Verification</h4>
+                  <ul id="verificationChecksList" class="verification-checks-list"></ul>
+                </div>
+                <div id="stepsSkeleton" class="loading-skeleton" style="display:none;">
+                  <div class="skeleton-card"></div>
+                  <div class="skeleton-card"></div>
+                  <div class="skeleton-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Browser & Evidence -->
+          <div class="ws-col-right">
+            <div class="card browser-card">
+              <div class="browser-card-header">
+                <div class="browser-tab-info">
+                  <span class="tab-indicator">● Live Browser</span>
+                  <span id="browserUrlDisplay" class="browser-url-text">about:blank</span>
+                </div>
+                <button class="collapse-toggle" id="browserPreviewToggle" aria-expanded="true" aria-controls="browserPreviewContent" title="Toggle browser preview">
+                  <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                  <span class="collapse-hint">Preview</span>
+                </button>
+              </div>
+              <div id="browserPreviewContent" class="collapsible-content">
+                <div class="browser-preview-viewport">
+                  <div id="browserPreviewEmpty" class="browser-preview-empty">Waiting for live browser page…</div>
+                  <img id="liveScreenshotImg" alt="Browser live preview" class="preview-img" style="display:none;" />
+                  <div id="mcBboxOverlay" class="mc-bbox-overlay" style="display:none;"></div>
+                  <div id="browserPreviewSkeleton" class="loading-skeleton" style="display:none;">
+                    <div class="skeleton-bar"></div>
+                    <div class="skeleton-bar short"></div>
+                    <div class="skeleton-bar"></div>
+                    <div class="skeleton-bar medium"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Chats (Task Transcripts & Quick Launch) -->
+      <section id="view-chats" class="content-view">
+        <div class="page-container">
+          <div class="section-header-row">
+            <div>
+              <h2 class="page-title" style="margin-bottom:4px;">Task Chats & Transcripts</h2>
+              <p class="page-subtitle">Inspect past execution conversations, step-by-step reasoning, and verified outcomes.</p>
+            </div>
+            <button id="newChatTaskBtn" class="btn btn-primary">＋ New Task</button>
+          </div>
+          <div class="card">
+            <div id="chatsList" class="memories-list">
+              <div class="empty-muted">Loading recent task conversations...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Tasks History -->
+      <section id="view-tasks" class="content-view">
+        <div class="page-container">
+          <div class="section-header-row">
+            <h2 class="page-title" style="margin-bottom:4px;">Tasks History</h2>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="tasks-toolbar">
+              <div class="toolbar-group">
+                <label for="tasksSearchInput" class="visually-hidden">Search tasks</label>
+                <input type="text" id="tasksSearchInput" class="setting-input" placeholder="Search tasks…" style="max-width:280px;" />
+              </div>
+              <div class="toolbar-group">
+                <select id="tasksFilterType" class="setting-input" style="max-width:160px;">
+                  <option value="">All Types</option>
+                  <option value="RESEARCH">Research</option>
+                  <option value="BROWSER_TASK">Browser Task</option>
+                  <option value="FILE_OPERATION">File Operation</option>
+                  <option value="EXTRACTION">Extraction</option>
+                  <option value="COMPARISON">Comparison</option>
+                </select>
+                <select id="tasksFilterStatus" class="setting-input" style="max-width:160px;">
+                  <option value="">All Statuses</option>
+                  <option value="COMPLETED">Completed</option>
+                  <option value="PARTIALLY_COMPLETED">Partial</option>
+                  <option value="FAILED">Failed</option>
+                  <option value="BLOCKED">Blocked</option>
+                  <option value="CANCELLED">Cancelled</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="PLANNING">Planning</option>
+                </select>
+                <select id="tasksPageSizeSelect" class="setting-input" style="max-width:100px;">
+                  <option value="10">10 per page</option>
+                  <option value="25" selected>25 per page</option>
+                  <option value="50">50 per page</option>
+                  <option value="100">100 per page</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <select id="tasksSortSelect" class="setting-input" style="max-width:180px;">
+                  <option value="created_at:desc">Newest First</option>
+                  <option value="created_at:asc">Oldest First</option>
+                  <option value="status:asc">Status (A-Z)</option>
+                  <option value="task_type:asc">Type (A-Z)</option>
+                </select>
+                <select id="tasksGroupSelect" class="setting-input" style="max-width:160px;">
+                  <option value="none">No Grouping</option>
+                  <option value="status">Group by Status</option>
+                  <option value="task_type">Group by Type</option>
+                  <option value="date">Group by Date</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <button id="tasksPrevPageBtn" class="btn btn-secondary btn-sm" disabled>Previous</button>
+                <span id="tasksPaginationInfo" class="page-info">Page 1 of 1 (0 total)</span>
+                <button id="tasksNextPageBtn" class="btn btn-secondary btn-sm">Next</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <table class="tasks-table">
+              <thead>
+                <tr>
+                  <th>Task Title</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tasksTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+            <div id="tasksSkeleton" class="loading-skeleton" style="display:none;">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Settings -->
+      <section id="view-settings" class="content-view">
+        <div class="page-container">
+          <h2 class="page-title">Settings</h2>
+
+          <!-- General preferences -->
+          <div class="card settings-card" style="margin-bottom:20px;">
+            <h3>General Preferences</h3>
+            <p class="settings-desc">Customize your default interaction mode, response language, and reading density.</p>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label for="prefDefaultMode">Default Mode</label>
+                <select id="prefDefaultMode" class="setting-input">
+                  <option value="work">Work Mode (Autonomous Task Execution)</option>
+                  <option value="chat">Chat Mode (Conversational Assistant)</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="prefResponseLang">Preferred Response Language</label>
+                <select id="prefResponseLang" class="setting-input">
+                  <option value="auto">Auto-detect (English / Hindi / Hinglish)</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi / Hinglish</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="prefAppearance">Appearance</label>
+                <select id="prefAppearance" class="setting-input">
+                  <option value="light">BENNIE Light</option>
+                  <option value="dark">BENNIE Dark</option>
+                  <option value="system">System Default</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="prefResponseDetail">Response Detail</label>
+                <select id="prefResponseDetail" class="setting-input">
+                  <option value="balanced">Balanced (Recommended)</option>
+                  <option value="concise">Concise Summaries</option>
+                  <option value="detailed">Detailed Evidence &amp; Citations</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Local AI engine -->
+          <div class="card settings-card" style="margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <h3>Local AI Engine</h3>
+              <button type="button" id="refreshEngineStatusBtn" class="btn btn-sm btn-secondary">Refresh Status</button>
+            </div>
+            <p class="settings-desc">On-device reasoning and visual perception status running locally on your hardware.</p>
+            <div class="mc-inspector-grid">
+              <div class="mc-kv"><span>Engine Connection</span><strong id="setEngineConn">Checking…</strong></div>
+              <div class="mc-kv"><span>Reasoning Model</span><strong id="setReasonModel">Checking…</strong></div>
+              <div class="mc-kv"><span>Visual Perception</span><strong id="setVisionModel">Checking…</strong></div>
+              <div class="mc-kv"><span>Device Profile</span><strong id="setDeviceInfo">Apple M1 (8 GB Unified RAM)</strong></div>
+              <div class="mc-kv"><span>Model Readiness</span><strong id="setModelReady">Checking…</strong></div>
+            </div>
+          </div>
+
+          <!-- Privacy and security -->
+          <div class="card settings-card" style="margin-bottom:20px;">
+            <h3>Privacy &amp; Security</h3>
+            <p class="settings-desc">Control action approvals, sensitive-data protections, and local session storage.</p>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>Local Data Storage</label>
+                <input type="text" value="Local SQLite database on this device" readonly class="setting-input" />
+              </div>
+              <div class="setting-item">
+                <label for="prefActionApproval">Action Approval Policy</label>
+                <select id="prefActionApproval" class="setting-input">
+                  <option value="always_review">Always require explicit user review before external handoff</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Sensitive Information Protection</label>
+                <input type="text" value="Active (No payment credentials or OTPs stored)" readonly class="setting-input" />
+              </div>
+              <div class="setting-item">
+                <label>Session Management</label>
+                <input type="text" id="setSessionSummary" value="Local authenticated session" readonly class="setting-input" />
+              </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="clearChatHistoryBtn" class="btn btn-secondary">Clear Conversation History</button>
+            </div>
+          </div>
+
+          <!-- Performance -->
+          <div class="card settings-card" style="margin-bottom:20px;">
+            <h3>Performance</h3>
+            <p class="settings-desc">Hardware-aware execution, browser memory management, and local result caching.</p>
+            <div class="mc-inspector-grid">
+              <div class="mc-kv"><span>Resource Optimization</span><strong>Active (DOM-first + On-Demand Vision)</strong></div>
+              <div class="mc-kv"><span>Browser Management</span><strong>Isolated headless Playwright lifecycle</strong></div>
+              <div class="mc-kv"><span>Local Model Memory</span><strong>Sequential model scheduling (8 GB target)</strong></div>
+              <div class="mc-kv"><span>Cache Status</span><strong id="setCacheSummary">Persistent local caching active</strong></div>
+            </div>
+          </div>
+
+          <!-- About BENNIE -->
+          <div class="card settings-card">
+            <h3>About BENNIE</h3>
+            <p class="settings-desc">BENNIE — Make it happen. Local-first, general-purpose autonomous browser agent.</p>
+            <div class="mc-inspector-grid">
+              <div class="mc-kv"><span>Application</span><strong>BENNIE 2.0</strong></div>
+              <div class="mc-kv"><span>Architecture</span><strong>Nexus · Cortex · Oculus · Crosshair · Aegis · Striker · Verdict · Phoenix · Recall</strong></div>
+              <div class="mc-kv"><span>Execution Mode</span><strong>Local-first reasoning + network-assisted discovery when required</strong></div>
+              <div class="mc-kv"><span>Build</span><strong id="setBuildInfo">recovery-parts-a-to-f</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Observability & Intelligence -->
+      <section id="view-observability" class="content-view">
+        <div class="page-container">
+          <div class="obs-header-row">
+            <div>
+              <h2 class="page-title" style="margin-bottom:4px;">Observability & Intelligence</h2>
+              <p class="obs-subtitle">Distributed execution tracing, live module benchmarks, historical replay, and forensic diagnostics.</p>
+            </div>
+            <div class="obs-header-controls">
+              <label for="obsTaskSelector" class="obs-task-label">Active Task:</label>
+              <select id="obsTaskSelector" class="obs-task-select">
+                <option value="">-- Select a task to inspect --</option>
+              </select>
+              <button id="obsRefreshBtn" class="btn btn-secondary" title="Refresh all telemetry">Refresh</button>
+              <label class="tech-details-toggle" title="Show raw logs, DOM dumps, and internal reasoning">
+                <input type="checkbox" id="showTechDetailsToggle" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Show Technical Details</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Authentication Status / Login Banner (when secret-enforced) -->
+          <div id="obsAuthBanner" class="obs-auth-banner" style="display:none;">
+            <div id="obsAuthMessage">🔒 Authentication Required: This instance enforces tenant authorization.</div>
+            <form id="obsAuthForm" class="obs-auth-form" onsubmit="event.preventDefault(); window.bennieSubmitAuth();">
+              <input type="text" id="obsAuthOwnerInput" class="obs-auth-input" placeholder="Owner ID (e.g. local_user)" value="local_user" required style="width:140px;" />
+              <input type="password" id="obsAuthTokenInput" class="obs-auth-input" placeholder="Owner Token or Passphrase" required style="width:180px;" />
+              <button type="submit" class="btn btn-primary btn-sm">Authenticate</button>
+            </form>
+          </div>
+
+          <!-- Observability Sub-Navigation Tabs -->
+          <div class="obs-nav-pills">
+            <button class="obs-nav-pill active" data-obs-pane="metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              <span>Metrics & Benchmarks</span>
+            </button>
+            <button class="obs-nav-pill" data-obs-pane="trace">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              <span>Trace Explorer</span>
+            </button>
+            <button class="obs-nav-pill" data-obs-pane="replay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Historical Replay (Read-Only)</span>
+            </button>
+            <button class="obs-nav-pill" data-obs-pane="diagnostics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Diagnostic Inspector</span>
+            </button>
+          </div>
+
+          <!-- PANE 1: METRICS & BENCHMARKS -->
+          <div id="obs-pane-metrics" class="obs-pane active">
+            <!-- Measurement Window Info -->
+            <div class="obs-window-info">
+              <span id="obsMetricsTimestamp">Measurement Window: All Persisted Traces</span>
+              <span class="obs-denominator-note">Success Rate Denominator: Completed ÷ (Completed + Failed + Partially Completed + Blocked + Cancelled)</span>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="obs-kpi-grid">
+              <div class="card obs-kpi-card">
+                <span class="obs-kpi-label">Task Outcomes</span>
+                <div class="obs-kpi-val" id="kpiTotalTasks">--</div>
+                <div class="obs-kpi-breakdown">
+                  <span class="kpi-tag tag-green">Completed: <b id="kpiCompletedTasks">--</b></span>
+                  <span class="kpi-tag tag-amber">Partial: <b id="kpiPartialTasks">--</b></span>
+                  <span class="kpi-tag tag-red">Failed: <b id="kpiFailedTasks">--</b></span>
+                  <span class="kpi-tag tag-purple">Blocked/Cancelled: <b id="kpiBlockedCancelledTasks">--</b></span>
+                </div>
+              </div>
+
+              <div class="card obs-kpi-card">
+                <span class="obs-kpi-label">Success Rate & Self-Healing</span>
+                <div class="obs-kpi-val" id="kpiSuccessRate">--%</div>
+                <div class="obs-kpi-breakdown">
+                  <span class="kpi-tag">Retries: <b id="kpiRetriesCount">--</b></span>
+                  <span class="kpi-tag tag-green">Phoenix Recoveries: <b id="kpiPhoenixCount">--</b></span>
+                  <span class="kpi-tag tag-amber">Verdict Rejections: <b id="kpiRejectionsCount">--</b></span>
+                </div>
+              </div>
+
+              <div class="card obs-kpi-card">
+                <span class="obs-kpi-label">Execution Latency</span>
+                <div class="obs-kpi-val" id="kpiAvgDuration">-- ms</div>
+                <div class="obs-kpi-breakdown">
+                  <span class="kpi-tag">p50: <b id="kpiP50Duration">-- ms</b></span>
+                  <span class="kpi-tag">p90: <b id="kpiP90Duration">-- ms</b></span>
+                  <span class="kpi-tag">p95: <b id="kpiP95Duration">-- ms</b></span>
+                  <span class="kpi-tag">p99: <b id="kpiP99Duration">-- ms</b></span>
+                </div>
+              </div>
+
+              <div class="card obs-kpi-card">
+                <span class="obs-kpi-label">Telemetry & Host Health</span>
+                <div class="obs-kpi-val"><span id="kpiTelemetryStatus" class="status-badge">--</span></div>
+                <div class="obs-kpi-breakdown">
+                  <span class="kpi-tag">Spans: <b id="kpiSpansIngested">--</b></span>
+                  <span class="kpi-tag">Queue: <b id="kpiSpansQueue">--</b></span>
+                  <span class="kpi-tag">RSS: <b id="kpiMemoryRss">-- MB</b></span>
+                  <span class="kpi-tag">Celery Conc: <b id="kpiCeleryConcurrency">1</b></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logical Modules Grid (10 Bennie Modules) -->
+            <div class="card obs-section-card">
+              <div class="obs-section-header">
+                <div>
+                  <h3 class="card-title" style="margin-bottom:2px;">Bennie Logical Modules Performance</h3>
+                  <p class="obs-desc">Performance, span volume, and error rates across all 10 architecture modules.</p>
+                </div>
+              </div>
+              <div id="obsModulesGrid" class="obs-modules-grid">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Tool-Level Latency Table -->
+            <div class="card obs-section-card">
+              <div class="obs-section-header">
+                <div>
+                  <h3 class="card-title" style="margin-bottom:2px;">Tool Execution Benchmarks</h3>
+                  <p class="obs-desc">Invocation volume, average execution latency, and error rates per browser and MCP tool.</p>
+                </div>
+              </div>
+              <table class="tasks-table obs-table">
+                <thead>
+                  <tr>
+                    <th>Tool Name</th>
+                    <th>Call Count</th>
+                    <th>Avg Latency (ms)</th>
+                    <th>Failure Count</th>
+                    <th>Failure Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="obsToolsTableBody">
+                  <tr><td colspan="5" class="empty-muted">Loading tool metrics...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANE 2: TRACE EXPLORER -->
+          <div id="obs-pane-trace" class="obs-pane">
+            <!-- Trace Metadata Banner -->
+            <div id="obsTraceBanner" class="card obs-metadata-card" style="display:none;">
+              <div class="obs-trace-header">
+                <div class="obs-trace-identity">
+                  <h3 id="traceTaskTitle" class="obs-trace-title">Task Title</h3>
+                  <div class="obs-trace-tags">
+                    <span id="traceStatusBadge" class="status-badge">STATUS</span>
+                    <span id="traceCompletenessBadge" class="status-badge">COMPLETENESS</span>
+                    <span class="obs-dim-text">Task ID: <code id="traceTaskIdText">--</code></span>
+                    <span class="obs-dim-text">Root Trace: <code id="traceRootTraceId">--</code></span>
+                  </div>
+                </div>
+                <div class="obs-trace-stats-summary" id="traceStatsSummary">
+                  <!-- Event count pills -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Trace Controls & Filter Bar -->
+            <div class="obs-filter-bar">
+              <div class="obs-filter-group">
+                <label>Filter Module:</label>
+                <select id="traceFilterModule" class="obs-select-sm">
+                  <option value="">All Modules</option>
+                  <option value="nexus">Nexus (Manager)</option>
+                  <option value="cortex">Cortex (Planner)</option>
+                  <option value="striker">Striker (Hands)</option>
+                  <option value="oculus">Oculus (Eyes)</option>
+                  <option value="crosshair">Crosshair (Target)</option>
+                  <option value="aegis">Aegis (Safety)</option>
+                  <option value="verdict">Verdict (Checker)</option>
+                  <option value="phoenix">Phoenix (Fixer)</option>
+                  <option value="recall">Recall (Memory)</option>
+                  <option value="celery_worker">Celery Worker</option>
+                </select>
+
+                <label>Status:</label>
+                <select id="traceFilterStatus" class="obs-select-sm">
+                  <option value="">All Statuses</option>
+                  <option value="OK">OK / Success</option>
+                  <option value="ERROR">ERROR / Failed</option>
+                  <option value="COMPLETED">COMPLETED</option>
+                  <option value="RECORDED">RECORDED</option>
+                </select>
+              </div>
+
+              <div class="obs-view-toggle">
+                <button id="traceViewModeTimeline" class="btn btn-sm btn-secondary active">Chronological Timeline</button>
+                <button id="traceViewModeTree" class="btn btn-sm btn-secondary">Span Hierarchy Tree</button>
+              </div>
+            </div>
+
+            <!-- Timeline Stream Container -->
+            <div id="traceTimelineContainer" class="obs-trace-content">
+              <div id="traceEventsList" class="obs-timeline-stream">
+                <div class="empty-muted">Select a task above to load its distributed execution trace.</div>
+              </div>
+              <div id="tracePaginationBar" class="obs-pagination-bar" style="display:none;">
+                <button id="tracePrevPageBtn" class="btn btn-sm btn-secondary">Previous Page</button>
+                <span id="tracePageInfo" class="obs-page-info">Page 1 of 1 (0 total events)</span>
+                <button id="traceNextPageBtn" class="btn btn-sm btn-secondary">Next Page</button>
+              </div>
+            </div>
+
+            <!-- Hierarchical Span Tree Container -->
+            <div id="traceTreeContainer" class="obs-trace-content" style="display:none;">
+              <div id="traceTreeView" class="obs-tree-view">
+                <!-- Span tree rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: HISTORICAL REPLAY (READ-ONLY) -->
+          <div id="obs-pane-replay" class="obs-pane">
+            <!-- Safety Guarantee Notice -->
+            <div class="obs-safety-banner">
+              <div class="obs-safety-icon">🔒</div>
+              <div class="obs-safety-text">
+                <strong>Historical Execution Replay — Read-Only Database Projection</strong>
+                <p>Replaying persisted historical records. Browser drivers, Celery workers, MCP tools, and external services are strictly detached and cannot be invoked from this interface.</p>
+              </div>
+              <span class="status-badge" style="background:#E0F2FE; color:#0369A1;">Zero External Actions</span>
+            </div>
+
+            <!-- Playback Toolbar -->
+            <div class="card obs-replay-toolbar">
+              <div class="obs-playback-controls">
+                <button id="replayFirstBtn" class="btn btn-secondary btn-sm" title="Jump to first step">⏮ First</button>
+                <button id="replayPrevBtn" class="btn btn-secondary btn-sm" title="Previous step">◀ Step Back</button>
+                <span id="replayStepIndicator" class="obs-step-indicator">Step 1 of --</span>
+                <button id="replayNextBtn" class="btn btn-secondary btn-sm" title="Next step">Step Forward ▶</button>
+                <button id="replayLastBtn" class="btn btn-secondary btn-sm" title="Jump to last step">⏭ Last</button>
+              </div>
+              <div class="obs-replay-progress-wrap">
+                <div id="replayProgressBar" class="obs-progress-bar" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <!-- Current Step Details Card -->
+            <div id="replayStepCard" class="card obs-replay-card">
+              <div class="obs-replay-step-header">
+                <div class="obs-step-title-wrap">
+                  <span id="replayPhaseBadge" class="status-badge">PHASE</span>
+                  <span id="replayComponentBadge" class="module-badge">module</span>
+                  <strong id="replayOperationText" class="obs-op-title">Select a task to inspect replay</strong>
+                </div>
+                <div class="obs-step-meta">
+                  <span id="replayStepStatusBadge" class="status-badge">--</span>
+                  <span id="replayStepDuration" class="obs-dim-text">0 ms</span>
+                </div>
+              </div>
+
+              <p id="replayStepDesc" class="obs-step-desc">No task selected.</p>
+              <div id="replayTargetUrlWrap" style="display:none; margin-bottom:12px;">
+                <span class="obs-dim-text">Target Site:</span>
+                <code id="replayTargetUrl" class="obs-url-code">about:blank</code>
+              </div>
+
+              <!-- Two-Column State Inspector -->
+              <div class="obs-replay-state-grid">
+                <div class="obs-state-col">
+                  <div class="obs-state-title">Historical Action Input</div>
+                  <pre id="replayActionInput" class="obs-json-block">{}</pre>
+                </div>
+                <div class="obs-state-col">
+                  <div class="obs-state-title">Recorded Observation & Output</div>
+                  <pre id="replayRecordedOutput" class="obs-json-block">{}</pre>
+                </div>
+              </div>
+
+              <div class="obs-step-footer">
+                <span id="replayScreenshotNote" class="obs-screenshot-note">📷 Screenshot recorded</span>
+                <span id="replayVerificationBadge" class="kpi-tag">Verification: OK</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 4: DIAGNOSTIC INSPECTOR -->
+          <div id="obs-pane-diagnostics" class="obs-pane">
+            <!-- Health Assessment Header -->
+            <div id="obsDiagAssessmentCard" class="card obs-diag-banner">
+              <div class="obs-diag-header-left">
+                <div class="obs-diag-icon" id="diagHealthIcon">🛡️</div>
+                <div>
+                  <div class="obs-diag-title-row">
+                    <strong class="obs-diag-title">System Health Assessment:</strong>
+                    <span id="diagHealthBadge" class="status-badge">UNKNOWN</span>
+                    <span class="obs-dim-text">Persisted Task Status: <b id="diagTaskStatus">--</b></span>
+                  </div>
+                  <p id="diagHealthDesc" class="obs-diag-desc">Select a task to generate an automated technical forensic diagnosis.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Findings Counters Grid -->
+            <div class="obs-findings-grid" id="diagFindingsGrid">
+              <div class="obs-finding-pill"><span class="f-num" id="fCountFailed">0</span> Failed Stages</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountBroken">0</span> Broken Spans</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountRetries">0</span> Retries</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountRecovery">0</span> Phoenix Recoveries</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountTimeouts">0</span> Timeouts</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountSecurity">0</span> Security Blocks</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountApproval">0</span> Approval Waits</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountGaps">0</span> Telemetry Gaps</div>
+              <div class="obs-finding-pill"><span class="f-num" id="fCountRejections">0</span> Verdict Rejections</div>
+            </div>
+
+            <!-- Distinction Layer Split Panels -->
+            <div class="obs-distinction-grid">
+              <!-- Column 1: Factual Recorded Evidence -->
+              <div class="card obs-distinction-card">
+                <div class="obs-distinction-header">
+                  <div>
+                    <h3 class="card-title" style="margin-bottom:2px;">Factual Recorded Evidence</h3>
+                    <p class="obs-desc">Uninterpreted facts directly extracted from database records.</p>
+                  </div>
+                  <span class="kpi-tag tag-green">Ground Truth</span>
+                </div>
+                <div id="diagEvidenceList" class="obs-evidence-stream">
+                  <div class="empty-muted">No diagnostic evidence loaded.</div>
+                </div>
+              </div>
+
+              <!-- Column 2: Inferred Forensic Conclusions -->
+              <div class="card obs-distinction-card">
+                <div class="obs-distinction-header">
+                  <div>
+                    <h3 class="card-title" style="margin-bottom:2px;">Inferred Root-Cause Forensics</h3>
+                    <p class="obs-desc">Automated diagnoses derived from system heuristics. Must be verified against recorded evidence.</p>
+                  </div>
+                  <span class="kpi-tag tag-purple">[INFERRED CONCLUSION]</span>
+                </div>
+                <div id="diagInferencesList" class="obs-inferences-stream">
+                  <div class="empty-muted">No inferred explanations available.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+

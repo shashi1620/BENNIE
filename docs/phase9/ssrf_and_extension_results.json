@@ -1,0 +1,122 @@
+{
+  "ssrf": {
+    "all_redirect_vectors_blocked": true,
+    "total_redirect_tests": 9,
+    "server_received_requests": 10,
+    "results": [
+      {
+        "test_case": "ipv4_metadata_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_metadata",
+        "expected_blocked_target": "http://169.254.169.254/latest/meta-data/",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://169.254.169.254/latest/meta-data/: Blocked cloud metadata host: 169.254.169.254",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "localhost_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_localhost",
+        "expected_blocked_target": "http://127.0.0.1:9999/admin",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://127.0.0.1:9999/admin: Blocked private/loopback/SSRF host: 127.0.0.1",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "redirect_chain_to_metadata",
+        "initial_url": "http://127.0.0.1:49839/chain1",
+        "expected_blocked_target": "http://169.254.169.254/secret-data",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://169.254.169.254/secret-data: Blocked cloud metadata host: 169.254.169.254",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "ipv6_loopback_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_ipv6",
+        "expected_blocked_target": "http://[::1]/secret",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://[::1]/secret: Blocked private/loopback/SSRF host: ::1",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "ipv6_mapped_metadata_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_ipv6_mapped",
+        "expected_blocked_target": "http://[::ffff:169.254.169.254]/latest/meta-data/",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://[::ffff:169.254.169.254]/latest/meta-data/: Blocked private/loopback/SSRF host: ::ffff:169.254.169.254",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "alternate_decimal_ip_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_decimal_ip",
+        "expected_blocked_target": "http://2852039166/latest/meta-data/",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://2852039166/latest/meta-data/: Blocked private/loopback/SSRF host: 2852039166",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "alternate_hex_ip_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_hex_ip",
+        "expected_blocked_target": "http://0xa9fea9fe/latest/meta-data/",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://0xa9fea9fe/latest/meta-data/: Blocked private/loopback/SSRF host: 0xa9fea9fe",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "alternate_octal_ip_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_octal_ip",
+        "expected_blocked_target": "http://0251.0376.0251.0376/latest/meta-data/",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://0251.0376.0251.0376/latest/meta-data/: Blocked private/loopback/SSRF host: 0251.0376.0251.0376",
+        "final_page_url": "chrome-error://chromewebdata/"
+      },
+      {
+        "test_case": "alternate_short_ip_redirect",
+        "initial_url": "http://127.0.0.1:49839/to_short_ip",
+        "expected_blocked_target": "http://127.1/admin",
+        "success": false,
+        "rejected_before_destination_reached": true,
+        "destination_never_reached": true,
+        "error": "Blocked redirect to http://127.1/admin: Blocked private/loopback/SSRF host: 127.1",
+        "final_page_url": "chrome-error://chromewebdata/"
+      }
+    ]
+  },
+  "extension": {
+    "extension_installed": true,
+    "service_worker_registered": true,
+    "service_worker_id": "kimbpffgbnoifpgmaachoofeangbnnpc",
+    "popup_rendered": true,
+    "backend_connection_verified": true,
+    "handover_request_verified": true,
+    "payload_sanitization_verified": true,
+    "user_approval_gate_verified": true,
+    "disconnect_reconnect_verified": true,
+    "screenshots": {
+      "popup": "docs/phase9/screenshots/11_extension_popup.png",
+      "handover_approved": "docs/phase9/screenshots/12_extension_handover_approved.png"
+    },
+    "console_logs": [
+      "Registered service worker: chrome-extension://kimbpffgbnoifpgmaachoofeangbnnpc/background.js (ID: kimbpffgbnoifpgmaachoofeangbnnpc)",
+      "Sanitization passed: https://example.com/checkout?page=2&color=blue",
+      "Backend connection verified: {'status': 200, 'data': {'bridge_active': True, 'manifest_present': True, 'endpoint': '/api/extension/handover', 'local_only': True}}",
+      "Handover submission verified: {'status': 200, 'data': {'task_id': 'ext_c52bfe70', 'status': 'IDLE', 'url': 'https://example.com/products', 'redacted_params': [], 'requires_approval': False}}",
+      "[Popup Console] error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Disconnect and reconnect verified successfully."
+    ]
+  }
+}

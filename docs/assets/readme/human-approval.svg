@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340" role="img" aria-label="Aegis Human-in-the-Loop Approval Lifecycle">
+  <defs>
+    <linearGradient id="hilBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0E1126"/>
+    </linearGradient>
+    <marker id="hilArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="hilArrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#F472B6"/>
+    </marker>
+    <marker id="hilArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#F87171"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="340" rx="16" fill="url(#hilBg)"/>
+  <rect x="1" y="1" width="1098" height="338" rx="15" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="34" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">AEGIS HUMAN-IN-THE-LOOP APPROVAL &amp; SAFETY BOUNDARY</text>
+  <text x="34" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#94A3B8">State-machine approval gate with SHA-256 payload binding; blocks automatic payments, checkouts, and CAPTCHA/MFA bypasses</text>
+
+  <!-- Node 1 -->
+  <rect x="34" y="112" width="174" height="78" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="121" y="138" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">DISCOVERED</text>
+  <text x="121" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#F8FAFC">Candidate Action</text>
+  <text x="121" y="175" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Target / URL extracted</text>
+
+  <!-- Node 2 -->
+  <rect x="242" y="112" width="186" height="78" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="335" y="138" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" fill="#A5B4FC">VALIDATED</text>
+  <text x="335" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#F8FAFC">Policy &amp; SSRF Check</text>
+  <text x="335" y="175" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Risk tier + domain gate</text>
+
+  <!-- Node 3 -->
+  <rect x="462" y="112" width="186" height="78" rx="10" fill="#16142E" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="555" y="138" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" fill="#D8B4FE">PREPARED</text>
+  <text x="555" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#F8FAFC">SHA-256 Binding</text>
+  <text x="555" y="175" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Immutable action_hash</text>
+
+  <!-- Node 4 -->
+  <rect x="682" y="104" width="218" height="94" rx="10" fill="#23122C" stroke="#F472B6" stroke-width="1.8"/>
+  <text x="791" y="130" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#F9A8D4">AWAITING_AUTHORIZED_USER</text>
+  <text x="791" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F8FAFC">Explicit Human Gate</text>
+  <text x="791" y="171" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#FBCFE8">Approve · Reject · Takeover</text>
+  <text x="791" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Owner verification enforced</text>
+
+  <!-- Outcome 1: Handed Off -->
+  <rect x="936" y="88" width="136" height="66" rx="8" fill="#0D221D" stroke="#10B981" stroke-width="1.4"/>
+  <text x="1004" y="112" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#34D399">HANDED_OFF</text>
+  <text x="1004" y="129" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#F8FAFC">Official Site Open</text>
+  <text x="1004" y="144" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#6EE7B7">OUTCOME_UNVERIFIED</text>
+
+  <!-- Outcome 2: Cancelled / Expired -->
+  <rect x="936" y="172" width="136" height="58" rx="8" fill="#231215" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="1004" y="196" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCA5A5">CANCELLED</text>
+  <text x="1004" y="214" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">or EXPIRED (TTL)</text>
+
+  <!-- Arrows -->
+  <line x1="208" y1="151" x2="238" y2="151" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#hilArr)"/>
+  <line x1="428" y1="151" x2="458" y2="151" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#hilArr)"/>
+  <line x1="648" y1="151" x2="678" y2="151" stroke="#F472B6" stroke-width="1.8" marker-end="url(#hilArrPink)"/>
+  <path d="M 900 134 L 932 121" fill="none" stroke="#34D399" stroke-width="1.6" marker-end="url(#hilArr)"/>
+  <path d="M 900 170 L 932 198" fill="none" stroke="#F87171" stroke-width="1.6" marker-end="url(#hilArrRed)"/>
+
+  <!-- Hard Safety Bar -->
+  <rect x="34" y="256" width="1038" height="56" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1"/>
+  <text x="52" y="279" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#F9A8D4">ENFORCED SAFETY INVARIANTS</text>
+  <text x="52" y="299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#CBD5E1">No automatic payments or checkouts  ·  No credential persistence in prompts  ·  Manual browser takeover for CAPTCHA/2FA  ·  Prompt-injection isolation</text>
+</svg>

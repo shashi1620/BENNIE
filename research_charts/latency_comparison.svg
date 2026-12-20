@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" style="background:#ffffff;font-family:-apple-system,sans-serif;">
+  <text x="70" y="28" font-size="16" font-weight="700" fill="#0f172a">Median Perception Latency (ms)</text>
+  <text x="70" y="47" font-size="12" fill="#64748b">Apple M1 8 GB RAM — Hybrid keeps median latency near DOM-only</text>
+  <line x1="70" y1="65" x2="70" y2="275" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="70" y1="275" x2="650" y2="275" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="147" y="275" width="90" height="0" rx="4" fill="#3b82f6"/><text x="192" y="267" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">61.7 ms</text><text x="192" y="297" text-anchor="middle" font-size="12" fill="#334155">DOM-Only</text><rect x="314" y="275" width="90" height="0" rx="4" fill="#10b981"/><text x="359" y="267" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">120.1 ms</text><text x="359" y="297" text-anchor="middle" font-size="12" fill="#334155">Hybrid (median)</text><rect x="481" y="93" width="90" height="182" rx="4" fill="#ef4444"/><text x="526" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">83853.2 ms</text><text x="526" y="297" text-anchor="middle" font-size="12" fill="#334155">Vision-Only (qwen2.5vl:3b)</text>
+</svg>

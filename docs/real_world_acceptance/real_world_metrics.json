@@ -1,0 +1,352 @@
+{
+  "timestamp": "2026-11-14T04:53:47.781153+00:00",
+  "total_tasks_attempted": 10,
+  "correctly_completed_tasks": 7,
+  "partially_completed_tasks": 0,
+  "failed_tasks": 2,
+  "blocked_tasks": 1,
+  "incorrect_completions": 0,
+  "autonomous_completion_rate": 0.7,
+  "effective_completion_rate_ex_blocked": 0.7778,
+  "average_execution_time_s": 8.22,
+  "median_execution_time_s": 8.9,
+  "model_average_latency_ms": 0.16,
+  "model_p95_latency_ms": 0.3,
+  "recovery_success_count": 0,
+  "tasks": [
+    {
+      "index": 1,
+      "task_id": "rw_1_wikipedia_facts_5800c4",
+      "name": "wikipedia_facts",
+      "instruction": "Find information about WebAssembly on Wikipedia and extract five relevant facts with source links.",
+      "target_url": "https://en.wikipedia.org/wiki/WebAssembly",
+      "final_url": "https://en.wikipedia.org/wiki/WebAssembly",
+      "status": "COMPLETED",
+      "execution_time_s": 10.4,
+      "navigation_duration_s": 4.18,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 5,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 4,
+        "avg_latency_ms": 0.2,
+        "p95_latency_ms": 0.3,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'en.wikipedia.org'"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "task_id": "rw_2_hackernews_top_f6429d",
+      "name": "hackernews_top",
+      "instruction": "Find the five highest-ranked stories on Hacker News and extract their titles and links.",
+      "target_url": "https://news.ycombinator.com/",
+      "final_url": "https://news.ycombinator.com/",
+      "status": "COMPLETED",
+      "execution_time_s": 7.53,
+      "navigation_duration_s": 3.94,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.1,
+        "p95_latency_ms": 0.2,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'news.ycombinator.com'"
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "task_id": "rw_3_python_asyncio_docs",
+      "name": "python_asyncio_docs",
+      "instruction": "Locate documentation for Python asynchronous programming on docs.python.org and summarize asyncio coroutines.",
+      "target_url": "https://docs.python.org/3/library/asyncio.html",
+      "final_url": "https://docs.python.org/3/library/asyncio.html",
+      "status": "COMPLETED",
+      "execution_time_s": 7.71,
+      "navigation_duration_s": 1.93,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.3,
+        "p95_latency_ms": 0.4,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'docs.python.org'"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "task_id": "rw_4_mdn_promises",
+      "name": "mdn_promises",
+      "instruction": "Find documentation about JavaScript Promises on MDN and extract key concepts.",
+      "target_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "status": "COMPLETED",
+      "execution_time_s": 4.69,
+      "navigation_duration_s": 1.9,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 5,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 4,
+        "avg_latency_ms": 0.17,
+        "p95_latency_ms": 0.5,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'developer.mozilla.org'"
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "task_id": "rw_5_github_repo_info",
+      "name": "github_repo_info",
+      "instruction": "Open the public repository psf/requests on GitHub and extract its description, primary language, and release info.",
+      "target_url": "https://github.com/psf/requests",
+      "final_url": "https://github.com/psf/requests",
+      "status": "COMPLETED",
+      "execution_time_s": 8.9,
+      "navigation_duration_s": 4.38,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.05,
+        "p95_latency_ms": 0.1,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'github.com'"
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "task_id": "rw_6_google_search_tech",
+      "name": "google_search_tech",
+      "instruction": "Research WebAssembly system interface on Google Search and collect information from distinct accessible sources.",
+      "target_url": "https://www.google.com/search?q=WebAssembly+system+interface",
+      "final_url": "https://www.google.com/search?q=WebAssembly+system+interface",
+      "status": "BLOCKED",
+      "execution_time_s": 5.05,
+      "navigation_duration_s": 3.27,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": "Bot detection gate",
+      "steps_count": 1,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 0,
+        "avg_latency_ms": 0.0,
+        "p95_latency_ms": 0.0,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": false,
+        "goal_satisfaction": "UNSATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [
+          "Required entity/target text 'and collect' was not found in extracted evidence or page.",
+          "Requested search/filter step was not performed."
+        ],
+        "matched_signals": [
+          "Visited requested host 'google.com'"
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "task_id": "rw_7_product_price_compare",
+      "name": "product_price_compare",
+      "instruction": "Navigate to books.toscrape.com travel books, find three products matching Travel requirement and compare displayed prices.",
+      "target_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "final_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "status": "COMPLETED",
+      "execution_time_s": 14.37,
+      "navigation_duration_s": 10.17,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.1,
+        "p95_latency_ms": 0.2,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'books.toscrape.com'",
+          "Captured price values in evidence",
+          "Evidence appears to satisfy requested item count (3)"
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "task_id": "rw_8_travel_goa_hotels",
+      "name": "travel_goa_hotels",
+      "instruction": "Find hotels in Goa matching price and location constraints on a public travel website where public browsing is available.",
+      "target_url": "https://www.booking.com/searchresults.html?ss=Goa%2C+India",
+      "final_url": "https://www.booking.com/searchresults.html?ss=Goa%2C+India&chal_t=1794632004567&force_referer=",
+      "status": "FAILED",
+      "execution_time_s": 9.71,
+      "navigation_duration_s": 1.83,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 1,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 0,
+        "avg_latency_ms": 0.0,
+        "p95_latency_ms": 0.0,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": false,
+        "goal_satisfaction": "UNSATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [
+          "Requested prices were not found in extracted evidence."
+        ],
+        "matched_signals": [
+          "Visited requested host 'booking.com'"
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "task_id": "rw_9_demo_form_submission",
+      "name": "demo_form_submission",
+      "instruction": "Fill and submit the demonstration pizza order form on httpbin.org and verify the resulting confirmation.",
+      "target_url": "https://httpbin.org/forms/post",
+      "final_url": "https://httpbin.org/forms/post",
+      "status": "COMPLETED",
+      "execution_time_s": 2.17,
+      "navigation_duration_s": 0.9,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.25,
+        "p95_latency_ms": 0.4,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": true,
+        "goal_satisfaction": "SATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [],
+        "matched_signals": [
+          "Visited requested host 'httpbin.org'"
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "task_id": "rw_10_dynamic_js_content",
+      "name": "dynamic_js_content",
+      "instruction": "Navigate to quotes.toscrape.com/js/, wait for dynamically loaded quotes to render, and extract quote text and author.",
+      "target_url": "https://quotes.toscrape.com/js/",
+      "final_url": "https://quotes.toscrape.com/js/",
+      "status": "FAILED",
+      "execution_time_s": 11.72,
+      "navigation_duration_s": 5.57,
+      "timeout_stage": null,
+      "error": null,
+      "bot_block": null,
+      "steps_count": 3,
+      "recovery_attempts": 0,
+      "model_metrics": {
+        "model_calls": 2,
+        "avg_latency_ms": 0.1,
+        "p95_latency_ms": 0.1,
+        "provider_breakdown": {}
+      },
+      "goal_integrity": {
+        "satisfied": false,
+        "goal_satisfaction": "UNSATISFIED",
+        "evidence_validity": "VALID",
+        "mismatches": [],
+        "missing_requirements": [
+          "Required entity/target text 'dynamically loaded quotes to render' was not found in extracted evidence or page."
+        ],
+        "matched_signals": [
+          "Visited requested host 'quotes.toscrape.com'"
+        ]
+      }
+    }
+  ],
+  "historical_records_preserved": {
+    "books_bench_8d39db": true,
+    "books_rerun_da1804": true,
+    "books_p85_278cfc": true
+  }
+}
